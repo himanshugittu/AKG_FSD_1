@@ -1,0 +1,175 @@
+
+ * Makes layout calculations more predictable
+ */
+* {
+  box-sizing: border-box;
+}
+
+
+body {
+  margin: 0;
+  padding: 0;
+  
+}
+
+
+::-webkit-scrollbar {
+  width: 8px;    /* Horizontal scrollbar height */
+  height: 8px;   /* Vertical scrollbar width */
+  /* MODIFY: Increase or decrease values for thicker/thinner scrollbar */
+}
+
+/* Scrollbar track background */
+::-webkit-scrollbar-track {
+  background: #f1f1f1;  /* Light gray background */
+  /* MODIFY: Change to any color hex, rgb, or CSS color name */
+}
+
+/* Scrollbar thumb (draggable part) */
+::-webkit-scrollbar-thumb {
+  background: #888;           /* Medium gray color */
+  border-radius: 4px;         /* Rounded corners */
+  /* MODIFY: Change #888 to your preferred color */
+}
+
+
+::-webkit-scrollbar-thumb:hover {
+  background: #555;  
+ 
+}
+
+
+
+/* ========================================
+   KEYFRAME ANIMATIONS
+   ======================================== */
+
+/* 
+ * Slide-in animation
+ * Moves element from slightly below with fade effect
+ * Used for smooth component entrance effects
+ */
+@keyframes slideIn {
+  from {
+    opacity: 0;                  /* Start invisible */
+    transform: translateY(10px); /* Start 10px lower */
+  }
+  to {
+    opacity: 1;                  /* End fully visible */
+    transform: translateY(0);    /* End at normal position */
+  }
+}
+
+/* 
+ * MODIFY slideIn animation:
+ * - Change opacity from 0 to 0.5 for partial fade-in
+ * - Change translateY(10px) to translateY(-10px) for top slide-in
+ * - Change translateY(10px) to translateX(20px) for left slide-in
+ * - Adjust timing in .animate-slide-in duration below
+ */
+
+/* ========================================
+   ANIMATION UTILITY CLASSES
+   ======================================== */
+
+/* 
+ * Apply slide-in animation to elements
+ * Usage: Add class="animate-slide-in" to any element in JSX
+ * 
+ * Animation properties:
+ * - duration: 0.3s (300 milliseconds) - MODIFY to speed up/slow down
+ * - timing-function: ease-out - MODIFY to ease-in, linear, ease-in-out
+ */
+.animate-slide-in {
+  animation: slideIn 0.3s ease-out;
+  /* 
+   * MODIFY animation properties:
+   * 
+   * Timing functions:
+   * - linear: Constant speed throughout
+   * - ease-in: Slow start, fast end
+   * - ease-out: Fast start, slow end (current)
+   * - ease-in-out: Slow start and end
+   * - cubic-bezier(0.25, 0.25, 0.75, 0.75): Custom curve
+   * 
+   * Duration examples:
+   * - 0.1s: Very quick
+   * - 0.3s: Normal (current)
+   * - 0.5s: Medium speed
+   * - 1s: Slow
+   */
+}
+
+/* ========================================
+   ADD CUSTOM STYLES BELOW
+   ======================================== */
+
+/* 
+ * Template for adding new custom styles:
+ * 
+ * .custom-class-name {
+ *   property: value;
+ *   property: value;
+ * }
+ * 
+ * TIPS:
+ * - Use semantic class names (e.g., .modal-overlay, not .style1)
+ * - Add comments explaining what the class does
+ * - Consider using Tailwind classes instead for better consistency
+ * - If adding common styles, consider extending tailwind.config.js
+ */
+
+/* Example of hover state:
+ * .button-hover:hover {
+ *   background-color: #007bff;
+ *   transform: scale(1.05);
+ * }
+ */
+
+/* Example of media query for responsive styles:
+ * @media (max-width: 768px) {
+ *   .desktop-only {
+ *     display: none;
+ *   }
+ * }
+ */
+
+/* ========================================
+   REFERENCE: TAILWIND UTILITY CLASSES
+   ======================================== */
+
+/* 
+ * Most styling in this project uses Tailwind utility classes
+ * Examples found in the application:
+ * 
+ * LAYOUT:
+ * - flex: Flexbox display
+ * - grid: Grid display
+ * - gap-4: Space between grid/flex items
+ * - p-4: Padding (all sides)
+ * - px-4: Padding (left and right)
+ * - py-2: Padding (top and bottom)
+ * 
+ * COLORS:
+ * - bg-blue-500: Background color
+ * - text-white: Text color
+ * - border-gray-300: Border color
+ * - hover:bg-blue-600: Color on hover
+ * 
+ * SIZING:
+ * - w-full: Width 100%
+ * - h-40: Height (160px)
+ * - min-h-screen: Minimum height of viewport
+ * 
+ * EFFECTS:
+ * - rounded-lg: Border radius
+ * - shadow-md: Box shadow
+ * - opacity-50: Transparency
+ * - backdrop-blur-md: Blur effect (glass-morphism)
+ * 
+ * RESPONSIVE:
+ * - md:grid-cols-2: 2 columns on medium screens and up
+ * - lg:grid-cols-3: 3 columns on large screens and up
+ * 
+ * For full documentation: https://tailwindcss.com/docs
+ */
